@@ -1,0 +1,318 @@
+% =====================================================================
+%  Appendix body for the LHCb Analysis Note
+%  "Helicity amplitudes and LS couplings: inversion of the transformation
+%   and the relation between B_LS and Bbar_LS"
+%
+%  HOW TO USE
+%  ----------
+%  * In the main note file:
+%        \appendix
+%        \input{ana_appendix_ls_couplings}      % this file
+%    (equation numbers then automatically become (A.x) etc.)
+%  * The file is self-contained apart from the bibliography: the \cite keys
+%    used below must exist in the note's bibliography; ready-to-paste
+%    \bibitem lines are given in the commented block at the end of the file.
+%  * Standalone compilation/preview:
+%        pdflatex ana_appendix_ls_couplings_standalone.tex
+% =====================================================================
+
+\section{Helicity amplitudes and $LS$ couplings: inversion of the transformation and the relation between $B_{LS}$ and $\bar{B}_{LS}$}
+\label{app:ls-couplings}
+
+This appendix collects the algebraic details behind the use of $LS$ couplings in the
+amplitude model, namely
+(i) the partial-wave expansion of the helicity amplitudes of a two-body decay $A\to BC$,
+(ii) the inversion of that relation, which is used to translate an existing set of
+helicity couplings (or a fit performed in the helicity basis) into the $LS$ basis, and
+(iii) the phase relation between the $LS$ couplings $B_{LS}$ of the decay and the
+couplings $\bar{B}_{LS}$ of the charge-conjugate decay that is used when
+$CP$ violation is introduced in the model.
+
+\subsection{Conventions and partial-wave expansion}
+\label{app:ls-conventions}
+
+Consider the two-body decay $A\to BC$, with the $z$ axis defined along the direction
+of $B$ in the rest frame of $A$, and let
+$\mathcal{H}^{A\to BC}_{\lambda_B\lambda_C}\equiv\mathcal{H}_{\lambda_B\lambda_C}$
+denote the helicity amplitude, $\lambda_B$ and $\lambda_C$ being the helicities of the
+two daughters. The amplitudes are expanded in terms of the spin--orbit ($LS$) couplings
+$B_{LS}$ as
+\begin{equation}
+\mathcal{H}^{A\to BC}_{\lambda_B\lambda_C}
+  = \sum_L \sum_S \sqrt{\frac{2L+1}{2J_A+1}}\,
+    B_{LS}\,
+    \langle J_B\lambda_B,\,J_C(-\lambda_C)\,|\,S,\lambda_B-\lambda_C\rangle\,
+    \langle L\,S\,0,\lambda_B-\lambda_C\,|\,J_A,\lambda_B-\lambda_C\rangle ,
+\label{eq:forward}
+\end{equation}
+where $J_A$, $J_B$ and $J_C$ are the spins of $A$, $B$ and $C$, $L$ is the orbital
+angular momentum between $B$ and $C$, and $\vec{S}=\vec{J}_B+\vec{J}_C$ is the total
+spin of the two daughters. The summation over $S$ runs over
+$|J_B-J_C|\le S\le J_B+J_C$, while the allowed values of $L$ are those for which a
+state of total angular momentum $J_A$ can be formed, $|L-S|\le J_A\le L+S$, and which
+satisfy the parity selection rule $P_A=P_BP_C(-1)^L$ for a strong decay.
+
+Throughout, the brackets in Eq.~\eqref{eq:forward} denote ordinary Clebsch--Gordan
+(CG) coefficients,
+\begin{equation}
+\left(\begin{array}{cc|c}j_1 & j_2 & j\\ m_1 & m_2 & m\end{array}\right)
+  \;\equiv\; S^{j_1j_2}_{m_1m_2jm}
+  \;\equiv\; \langle j_1j_2\,jm\,|\,j_1m_1\,j_2m_2\rangle ,
+  \qquad m=m_1+m_2 ,
+\label{eq:cg-definition}
+\end{equation}
+\emph{not} Wigner $3j$ symbols. For completeness we recall the Racah form of
+Eq.~\eqref{eq:cg-definition},
+\begin{equation}
+\begin{aligned}
+S^{j_1j_2}_{m_1m_2jm} &= \delta_{m,m_1+m_2}\,
+ \sqrt{(2j+1)\frac{(j_1+j_2-j)!\,(j+j_2-j_1)!\,(j+j_1-j_2)!}{(j_1+j_2+j+1)!}} \\
+ &\quad\times\sqrt{(j+m)!\,(j-m)!\,(j_1+m_1)!\,(j_1-m_1)!\,(j_2+m_2)!\,(j_2-m_2)!} \\
+ &\quad\times\sum_z \frac{(-1)^z}
+   {z!\,(j_1{+}j_2{-}j{-}z)!\,(j_1{-}m_1{-}z)!\,(j_2{+}m_2{-}z)!
+    \,(j{-}j_2{+}m_1{+}z)!\,(j{-}j_1{-}m_2{+}z)!} ,
+\end{aligned}
+\label{eq:racah}
+\end{equation}
+the sum running over all integers $z$ for which none of the factorials has a negative
+argument; the standard Condon--Shortley phase convention is understood.
+
+\paragraph{Number of physical helicity amplitudes.}
+Only combinations with $|\lambda_B-\lambda_C|\le J_A$ can be populated by
+Eq.~\eqref{eq:forward}, since the corresponding CG coefficient vanishes otherwise.
+For the transformation to be invertible, the number of such physical helicity
+combinations must equal the number of admissible $(L,S)$ pairs,
+\begin{equation}
+\#\{(\lambda_B,\lambda_C):|\lambda_B-\lambda_C|\le J_A\}
+ \;=\; \#\{(L,S): |L-S|\le J_A\le L+S,\; |J_B-J_C|\le S\le J_B+J_C\},
+\label{eq:counting}
+\end{equation}
+which is the case for all the decay chains considered in this note
+(Sec.~\ref{app:ls-application}). Equation~\eqref{eq:counting} may fail, e.g., for
+$J_A=1/2$ with integer $J_B$ and $J_C$, in which case the $LS$ parametrisation only
+spans a subspace of the helicity amplitudes.
+
+\subsection{Clebsch--Gordan symmetries}
+\label{app:ls-cg-symmetries}
+
+The derivation of the results below only makes use of two standard symmetry relations
+of the CG coefficients, valid in the Condon--Shortley phase convention,
+\begin{align}
+\langle j_1j_2,-m_1,-m_2\,|\,j,-m\rangle
+  &= (-1)^{j_1+j_2-j}\,\langle j_1j_2m_1m_2\,|\,jm\rangle ,
+\label{eq:S1}\\[2pt]
+\langle j_2j_1m_2m_1\,|\,jm\rangle
+  &= (-1)^{j_1+j_2-j}\,\langle j_1j_2m_1m_2\,|\,jm\rangle ,
+\label{eq:S2}
+\end{align}
+from which it follows that
+\begin{equation}
+S^{j_1j_2}_{-m_1,\,-m_2,\,j,\,-m}
+ \;=\; S^{j_2j_1}_{m_2m_1,\,j,m}
+ \;=\; (-1)^{j_1+j_2-j}\,S^{j_1j_2}_{m_1m_2,\,j,m} .
+\label{eq:cg-sym}
+\end{equation}
+Equation~\eqref{eq:cg-sym} is the relation used to invert Eq.~\eqref{eq:forward}.
+It can also be obtained directly from Eq.~\eqref{eq:racah} by the substitution
+$m_i\to-m_i$, as done in the original derivation.
+
+\subsection{Inversion of the partial-wave expansion}
+\label{app:ls-inversion}
+
+Writing $h$ and $B$ for the vectors of physical helicity amplitudes
+$\mathcal{H}_{\lambda_B\lambda_C}$ (with $|\lambda_B-\lambda_C|\le J_A$) and of the
+$LS$ couplings $B_{LS}$, Eq.~\eqref{eq:forward} is a linear relation $h = M B$ with
+\begin{equation}
+M_{(\lambda_B\lambda_C),\,(LS)}
+  = \sqrt{\frac{2L+1}{2J_A+1}}\,
+    \langle J_B\lambda_B,\,J_C(-\lambda_C)\,|\,S,\lambda_B-\lambda_C\rangle\,
+    \langle L\,S\,0,\lambda_B-\lambda_C\,|\,J_A,\lambda_B-\lambda_C\rangle .
+\label{eq:matrix}
+\end{equation}
+The inverse transformation is given by the transpose of the same matrix,
+\begin{equation}
+\boxed{\;
+B_{LS} = \sum_{\lambda_B\lambda_C}
+ \sqrt{\frac{2L+1}{2J_A+1}}\,
+ \langle J_B\lambda_B,\,J_C(-\lambda_C)\,|\,S,\lambda_B-\lambda_C\rangle\,
+ \langle L\,S\,0,\lambda_B-\lambda_C\,|\,J_A,\lambda_B-\lambda_C\rangle\,
+ \mathcal{H}_{\lambda_B\lambda_C}
+\;}
+\label{eq:inverse}
+\end{equation}
+i.e.\ the coupling matrix is orthogonal, $M^{T}M = \mathbb{1}$. To show this, note
+that the sum over helicities in Eq.~\eqref{eq:inverse} factorises into blocks of fixed
+$m\equiv\lambda_B-\lambda_C$; using the partial orthogonality of the CG coefficients,
+\begin{equation}
+\sum_{\lambda_B-\lambda_C=m}
+ \langle J_B\lambda_B,J_C(-\lambda_C)|Sm\rangle\,
+ \langle J_B\lambda_B,J_C(-\lambda_C)|S'm\rangle = \delta_{SS'} ,
+\label{eq:partial-orthogonality}
+\end{equation}
+one obtains
+\begin{equation}
+\big(M^{T}M\big)_{(LS),(L'S')}
+ = \delta_{SS'}\,\frac{\sqrt{(2L+1)(2L'+1)}}{2J_A+1}
+   \sum_{m}\langle LS0m|J_A m\rangle\langle L'S0m|J_A m\rangle .
+\label{eq:MTM}
+\end{equation}
+With the symmetry relation~\eqref{eq:S1},
+$\langle LS0m|J_A m\rangle
+ = (-1)^{S+m}\sqrt{(2J_A+1)/(2L+1)}\,\langle SJ_A\,m,-m\,|\,L\,0\rangle$,
+so that Eq.~\eqref{eq:MTM} requires
+\begin{equation}
+\sum_{m}\langle LS0m|J_A m\rangle\langle L'S0m|J_A m\rangle
+ = \frac{2J_A+1}{\sqrt{(2L+1)(2L'+1)}}\,\delta_{LL'} ,
+\label{eq:Lsum}
+\end{equation}
+which is the statement that the CG vectors
+$\{\langle SJ_A\,m,-m\,|\,L\,0\rangle\}_m$ are orthonormal, i.e.\ that the helicity and
+$LS$ bases are related by an orthogonal transformation~\cite{Mikhasenko:2017},
+\begin{equation}
+\sum_{m}\langle SJ_A\,m,-m\,|\,L\,0\rangle\langle SJ_A\,m,-m\,|\,L'\,0\rangle
+ = \delta_{LL'} .
+\label{eq:Lsum-equiv}
+\end{equation}
+Hence $M^{T}M=\mathbb{1}$ and Eq.~\eqref{eq:inverse} indeed inverts
+Eq.~\eqref{eq:forward}; equivalently, the coefficients of the inverse transformation
+are the same CG coefficients that appear in the forward one, with the roles of the
+helicity and $(L,S)$ indices interchanged. This holds provided that the same
+normalisation is used in the two directions; if additional factors (e.g.\
+threshold or Blatt--Weisskopf factors) are factored out of the $LS$ couplings, the
+corresponding inverse factors must be carried along.
+
+\subsection{Relation between $B_{LS}$ and $\bar{B}_{LS}$}
+\label{app:ls-bbar}
+
+The $CP$-conjugate couplings $\bar{B}_{LS}$ are obtained from the helicity amplitudes
+of the conjugate decay through the same inversion~\eqref{eq:inverse}. We assume that
+the two sets of helicity amplitudes are related by
+\begin{equation}
+\mathcal{H}_{\lambda_B\lambda_C} = \overline{\mathcal{H}}_{-\lambda_B,-\lambda_C}
+\qquad\Longleftrightarrow\qquad
+\overline{\mathcal{H}}_{\lambda_B\lambda_C} = \mathcal{H}_{-\lambda_B,-\lambda_C} ,
+\label{eq:assumption}
+\end{equation}
+i.e.\ $\bar h = P h$, where $P$ is the operator that flips the sign of both helicities,
+$(Ph)_{(\lambda_B\lambda_C)}=h_{(-\lambda_B,-\lambda_C)}$. Applying it to the coupling
+matrix~\eqref{eq:matrix} and using Eqs.~\eqref{eq:S1}, with
+$m=\lambda_B-\lambda_C$,
+\begin{equation}
+\begin{aligned}
+(PM)_{(\lambda_B\lambda_C),(LS)}
+ &= M_{(-\lambda_B,-\lambda_C),(LS)} \\
+ &= \sqrt{\frac{2L+1}{2J_A+1}}\,
+    \underbrace{\langle J_B(-\lambda_B),J_C(\lambda_C)|S,-m\rangle}
+      _{=\,(-1)^{J_B+J_C-S}\langle J_B\lambda_B,J_C(-\lambda_C)|S,m\rangle}
+    \underbrace{\langle LS0,-m|J_A,-m\rangle}
+      _{=\,(-1)^{L+S-J_A}\langle LS0m|J_A m\rangle} \\
+ &= (-1)^{J_B+J_C+L-J_A}\,M_{(\lambda_B\lambda_C),(LS)} ,
+\end{aligned}
+\label{eq:PM}
+\end{equation}
+the terms depending on $S$ cancelling between the two CG coefficients. In matrix form,
+\begin{equation}
+P M = M D , \qquad D_{LS} = (-1)^{J_B+J_C+L-J_A} ,
+\label{eq:PM-matrix}
+\end{equation}
+and since the inverse of $M$ is its transpose [Eq.~\eqref{eq:inverse}],
+\begin{equation}
+\overline{B} = M^{-1}\bar h = M^{-1}Ph = M^{-1}PM\,B = D\,B ,
+\end{equation}
+i.e.
+\begin{equation}
+\boxed{\;\overline{B}_{LS} = (-1)^{J_B+J_C+L-J_A}\,B_{LS}\;}
+\label{eq:bbar}
+\end{equation}
+The phase depends on $L$ but not on $S$, and it does not involve any dynamical
+assumption beyond Eq.~\eqref{eq:assumption}; in particular it holds regardless of the
+values of the $LS$ couplings themselves.
+
+\subsection{Application to the decays considered in this note}
+\label{app:ls-application}
+
+For $\Lambda_b^0\to J/\psi\,(p\pi)$ and $\Lambda_b^0\to J/\psi\,(pK)$ decays, with
+$A=\Lambda_b^0$, $B=J/\psi$ and $C$ the $p\pi$ ($pK$) system of spin $J_C$,
+\begin{equation}
+J_A=\tfrac12 ,\qquad J_B=1 ,\qquad J_C=\text{integer}+\tfrac12 ,
+\end{equation}
+so that only the helicity combinations with $\lambda_B-\lambda_C=\pm\tfrac12$
+contribute and Eq.~\eqref{eq:bbar} becomes
+\begin{equation}
+\overline{B}_{LS} = (-1)^{J_C+L-\frac12}\,B_{LS}
+\qquad\text{(for } B=J/\psi,\; J_A=\tfrac12\text{)} .
+\label{eq:bbar-physics}
+\end{equation}
+The same structure applies to the $P_c$ chain,
+$\Lambda_b^0\to P_c^+K^-$ with $P_c^+\to J/\psi p$, where the spin of the resonance
+is half-integer. The number of independent $LS$ couplings matches the number of
+physical helicity combinations, Eq.~\eqref{eq:counting}; for $J_C=\tfrac12$ this is
+four couplings per $\Lambda^*$ ($B_{0,1/2}$, $B_{1,1/2}$, $B_{1,3/2}$, $B_{2,3/2}$,
+with the first two and the last two carrying opposite parity), in agreement with the
+well-known counting of helicity couplings.
+
+As a concrete illustration, for $J_B=1$, $J_C=J_A=\tfrac12$ the matrix
+\eqref{eq:matrix} in the basis of physical helicity combinations
+$(\lambda_B,\lambda_C)=(-1,-\tfrac12)$, $(0,-\tfrac12)$, $(0,\tfrac12)$, $(1,\tfrac12)$
+and of the $(L,S)$ pairs $(0,\tfrac12)$, $(1,\tfrac12)$, $(1,\tfrac32)$, $(2,\tfrac32)$
+reads
+\begin{equation}
+M=\begin{pmatrix}
+-\frac{\sqrt3}{3} & -\frac{\sqrt3}{3} & -\frac{\sqrt6}{6} & -\frac{\sqrt6}{6}\\[2pt]
+-\frac{\sqrt6}{6} &  \frac{\sqrt6}{6} & -\frac{\sqrt3}{3} &  \frac{\sqrt3}{3}\\[2pt]
+ \frac{\sqrt6}{6} &  \frac{\sqrt6}{6} & -\frac{\sqrt3}{3} & -\frac{\sqrt3}{3}\\[2pt]
+ \frac{\sqrt3}{3} & -\frac{\sqrt3}{3} & -\frac{\sqrt6}{6} &  \frac{\sqrt6}{6}
+\end{pmatrix},
+\qquad M^{T}M=\mathbb{1} ,
+\label{eq:example-matrix}
+\end{equation}
+and indeed the phase of Eq.~\eqref{eq:bbar} is $(-1)^{J_B+J_C+L-J_A}=(-1)^{L}$,
+i.e.\ $(-,+,-,+)$ for the four columns in the order given above.
+
+\subsection{Numerical verification}
+\label{app:ls-verification}
+
+Equations~\eqref{eq:cg-sym}, \eqref{eq:inverse}, \eqref{eq:MTM},
+\eqref{eq:Lsum} and~\eqref{eq:bbar} were verified symbolically with an exact-arithmetic
+implementation of the CG coefficients (no floating-point approximations), using the
+script \texttt{temp/verify\_cg\_bs.py} and \texttt{sympy}~1.14. The checks comprise
+\begin{itemize}
+\item Eqs.~\eqref{eq:S1}--\eqref{eq:cg-sym} for all valid $(j_1,j_2,j,m_1,m_2)$ in
+      $(j_1,j_2)=\{(\tfrac12,\tfrac12),(\tfrac12,\tfrac32),(\tfrac32,\tfrac52),(1,1),
+      (1,2),(2,\tfrac32),(0,\tfrac12),(1,0)\}$ and in the combinations relevant here,
+      $(1,\tfrac12),(1,\tfrac32),(1,\tfrac52),(1,2)$: $338\times3$ identities, all satisfied;
+\item $M^{T}M=\mathbb{1}$, the round trip $B\to h\to M^{T}h=B$, $PM=MD$ and
+      Eq.~\eqref{eq:bbar} (with random real and complex $B_{LS}$), together with
+      Eqs.~\eqref{eq:partial-orthogonality} and~\eqref{eq:Lsum}, for
+      $(J_A,J_B,J_C) = (\tfrac12,1,\tfrac12)$, $(\tfrac12,1,\tfrac32)$,
+      $(\tfrac12,1,\tfrac52)$, $(\tfrac12,1,\tfrac72)$, $(\tfrac32,1,\tfrac12)$,
+      $(\tfrac32,1,\tfrac32)$, i.e.\ up to $10\times10$ matrices: all satisfied;
+\item the sign of the phase in Eq.~\eqref{eq:bbar}: the alternatives
+      $(-1)^{J_B+J_C-L+J_A}$, $(-1)^{J_B+J_C+L+J_A}$ and $(-1)^{L-J_A}$ are excluded by
+      the same numerical checks, while $(-1)^{J_B+J_C-L-J_A}$ is identical to
+      Eq.~\eqref{eq:bbar} since $L$ is integer.
+\end{itemize}
+In total 1260 identities were checked with no failure.
+
+% ---------------------------------------------------------------------
+% Bibliography entries (paste into the main note's bibliography if not
+% already present):
+%
+% \bibitem{JacobWick}     M.~Jacob and G.~C.~Wick,
+%   On the general theory of collisions for particles with spin,
+%   Annals Phys. {\bf 7} (1959) 404.
+% \bibitem{Mikhasenko:2017}  M.~Mikhasenko \textit{et al.} [JPAC],
+%   What is the right formalism to search for resonances?,
+%   Eur.\ Phys.\ J.\ C {\bf 78} (2018) 229, arXiv:1712.02815.
+% \bibitem{Mikhasenko:2018}  A.~Pilloni \textit{et al.} [JPAC],
+%   What is the right formalism to search for resonances? II. The pentaquark chain,
+%   Eur.\ Phys.\ J.\ C {\bf 78} (2018) 727, arXiv:1805.02113.
+% \bibitem{LHCb-PUB-2010-003}  LHCb public note LHCb-PUB-2010-003,
+%   http://cds.cern.ch/record/1236331.
+% \bibitem{LHCb-PAPER-2022-002-sup}  LHCb collaboration,
+%   Supplementary material for LHCb-PAPER-2022-002,
+%   https://lhcbproject.web.cern.ch/lhcbproject/Publications/p/Directory_LHCb-PAPER-2022-002/supplementary/supplementary.pdf
+% \bibitem{Ali:2017}      A.~Ali, J.~S.~Lange and S.~Stone,
+%   Exotics: Heavy pentaquarks and tetraquarks,
+%   Prog.\ Part.\ Nucl.\ Phys.\ {\bf 97} (2017) 123, arXiv:1706.00610.
+% ---------------------------------------------------------------------

@@ -1,0 +1,54 @@
+% =====================================================================
+%  Standalone wrapper for the appendix  ana_appendix_ls_couplings.tex
+%  (for preview / proof-reading only; to be \input into the analysis note)
+%
+%  Compile:  pdflatex ana_appendix_ls_couplings_standalone.tex
+%
+%  If the analysis note uses the LHCb document class, replace the
+%  article class below by the note's class (e.g. \documentclass{...}{lhcbnote})
+%  and drop the geometry/microtype lines -- the appendix body itself only
+%  needs amsmath, amssymb, bm, booktabs and hyperref.
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{amsmath,amssymb,bm}
+\usepackage{booktabs}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue]{hyperref}
+
+\newcommand{\Jpsi}{J/\psi}
+
+\begin{document}
+
+\appendix
+\input{ana_appendix_ls_couplings}
+
+\begin{thebibliography}{9}
+
+\bibitem{Mikhasenko:2017} M.~Mikhasenko \textit{et al.} [JPAC],
+  What is the right formalism to search for resonances?,
+  Eur.\ Phys.\ J.\ C \textbf{78} (2018) 229, arXiv:1712.02815 [hep-ph].
+
+\bibitem{Mikhasenko:2018} A.~Pilloni \textit{et al.} [JPAC],
+  What is the right formalism to search for resonances? II. The pentaquark chain,
+  Eur.\ Phys.\ J.\ C \textbf{78} (2018) 727, arXiv:1805.02113 [hep-ph].
+
+\bibitem{JacobWick} M.~Jacob and G.~C.~Wick,
+  On the general theory of collisions for particles with spin,
+  Annals Phys.\ \textbf{7} (1959) 404.
+
+\bibitem{LHCb-PUB-2010-003} LHCb public note LHCb-PUB-2010-003,
+  \url{http://cds.cern.ch/record/1236331}.
+
+\bibitem{LHCb-PAPER-2022-002-sup} LHCb collaboration,
+  Supplementary material for LHCb-PAPER-2022-002,
+  \url{https://lhcbproject.web.cern.ch/lhcbproject/Publications/p/Directory_LHCb-PAPER-2022-002/supplementary/supplementary.pdf}.
+
+\bibitem{Ali:2017} A.~Ali, J.~S.~Lange and S.~Stone,
+  Exotics: Heavy pentaquarks and tetraquarks,
+  Prog.\ Part.\ Nucl.\ Phys.\ \textbf{97} (2017) 123, arXiv:1706.00610 [hep-ph].
+
+\end{thebibliography}
+
+\end{document}

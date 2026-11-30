@@ -4,14 +4,19 @@
 做CP共轭变换, 
 使用算符形式书写, 写作:
 $$CP:\quad \langle \vec{p}, \lambda_f | \hat{T}  | i , \lambda_i \rangle
-\rightarrow \langle \vec{p}, \lambda_f | \left( \mathcal{U}_{CP} \hat{T} \mathcal{U}_{CP}^{-1} \right) | i , \lambda_i \rangle.$$
+\rightarrow \langle \vec{p}, \lambda_f | \left( \mathcal{U}_{CP} \hat{T} \mathcal{U}_{CP}^{-1} \right) | i , \lambda_i \rangle.
+$$
 
 由于CP共轭算符既能作用到$\widehat{T}$上, 也能作用到态上,
 利用 $\mathcal{U}_{CP}^{-1}  | i , \lambda_i \rangle = | i^{CP} , -\lambda_{\overline{i}} \rangle$, 还有 $\mathcal{U}_{CP}^{-1}  | \vec{p}, \lambda_f  \rangle = | -\vec{p}, -\lambda_{\overline{f}}, \text{anti}  \rangle$ , 得到
-$$CP:\quad \langle \vec{p}, \lambda_f | \hat{T}  | i , \lambda_i \rangle
-\rightarrow \langle -\vec{p}, -\lambda_{\overline{f}}, \text{anti}  | \hat{T} | i^{CP}, -\lambda_{\overline{i}} \rangle ,$$
+$$
+CP:\quad \langle \vec{p}, \lambda_f | \hat{T}  | i , \lambda_i \rangle
+\rightarrow \langle -\vec{p}, -\lambda_{\overline{f}}, \text{anti}  | \hat{T} | i^{CP}, -\lambda_{\overline{i}} \rangle ,
+$$
 写成矩阵元形式为
-$$CP:\quad \mathcal{M}_{\lambda_f,\lambda_i}(\vec{p}) \rightarrow \overline{\mathcal{M}}_{-\lambda_{\overline{f}},-\lambda_{\overline{i}}}(-\vec{p}).$$
+$$
+CP:\quad \mathcal{M}_{\lambda_f,\lambda_i}(\vec{p}) \rightarrow \overline{\mathcal{M}}_{-\lambda_{\overline{f}},-\lambda_{\overline{i}}}(-\vec{p}).
+$$
 由于 $\overline{\mathcal{M}}$ 上面有了一个横线来表示共轭态, 这里不妨省略$\lambda_{\overline{f}}$, $\lambda_{\overline{i}}$ 角标上的横线.
 
 动量的反转意味着角度变量 $\alpha$ 和 $\phi$ 变号，$\theta$ 不变号。
@@ -181,21 +186,26 @@ $$
 \end{aligned}
 $$
 展开后拆成两项, 第一项只含有 $\Lambda_b^0$ 特有参数, 第二项只含有 $\overline{\Lambda}_b^0$ 特有参数. 类似地, 将 $I(\vec{\omega}_{\Lambda_b}, \vec{\omega}_{\overline{\Lambda}_b})$ 也展开, 得到
-$$ I(\vec{\omega}_{\Lambda_b}, \vec{\omega}_{\overline{\Lambda}_b})\propto \sum_{i=1}^{N^\mathrm{MC}_{\Lambda_b}} w_j^\mathrm{MC} \left|\mathcal{M}(m_{p\pi\ i},\Omega_{i}|\vec{\omega}_{\Lambda_b})\right|^{2}  + \sum_{i=N_{\Lambda_b}+1}^{N^\mathrm{MC}_{\Lambda_b}+N^\mathrm{MC}_{\overline{\Lambda}_b}} w_j^\mathrm{MC} \left|\mathcal{M}(m_{p\pi\ i},\Omega_{i}|\vec{\omega}_{\overline{\Lambda}_b})\right|^{2}.
+
 $$
+I(\vec{\omega}_{\Lambda_b}, \vec{\omega}_{\overline{\Lambda}_b})\propto \sum_{j=1}^{N^\mathrm{MC}_{\Lambda_b}} w_j^\mathrm{MC} \left|\mathcal{M}(m_{p\pi\ j},\Omega_{j}|\vec{\omega}_{\Lambda_b})\right|^{2}  + \sum_{j=N^\mathrm{MC}_{\Lambda_b}+1}^{N^\mathrm{MC}_{\Lambda_b}+N^\mathrm{MC}_{\overline{\Lambda}_b}} w_j^\mathrm{MC} \left|\mathcal{M}(m_{p\pi\ j},\Omega_{j}|\vec{\omega}_{\overline{\Lambda}_b})\right|^{2}.
+$$
+
 这样的话, 对数似然函数写作:
 $$
 \begin{aligned}
 -2\ln\mathcal{L} &= -2s_W \sum_{i=1}^{N_{\Lambda_b}} W_{i}\ln\left|\mathcal{M}(m_{p\pi\ i},\Omega_{i}|\vec{\omega}_{\Lambda_b})\right|^{2}   -   2s_W \sum_{i=N_{\Lambda_b}+1}^{N_{\Lambda_b}+N_{\overline{\Lambda}_b}} W_{i} \ln\left|\mathcal{M}(m_{p\pi\ i},\Omega_{i}|\vec{\omega}_{\overline{\Lambda}_b})\right|^{2} \\& \quad +\big(2s_{W}\sum_{i =1}^{N_{\Lambda_b}+N_{\overline{\Lambda}_b}}W_{i} \big) \ln I(\vec{\omega}_{\Lambda_b}, \vec{\omega}_{\overline{\Lambda}_b})
-\end{aligned}$$
+\end{aligned}
+$$
 这样是三项, 前两项是data的, 第三项是MC的. 虽然第三项也是两项相加的形式, 但是是先相加再取对数. 第三项的参数个数相当于前两项的并集.
 
 无CP情形:
 
 $$
 \begin{aligned}
--2\ln\mathcal{L} &= -2s_W \sum  W_{i}\ln\left|\mathcal{M}(m_{p\pi\ i},\Omega_{i}|\vec{\omega}_{\Lambda_b})\right|^{2}   \\& \quad +\big(2s_{W}\sum W_{i} \big) \ln I( \sum_{i=1}^{N^\mathrm{MC}_{\Lambda_b}} w_j^\mathrm{MC} \left|\mathcal{M}(m_{p\pi\ i},\Omega_{i}|\vec{\omega}_{\Lambda_b})\right|^{2} )
-\end{aligned}$$
+-2\ln\mathcal{L} &= -2s_W \sum  W_{i}\ln\left|\mathcal{M}(m_{p\pi\ i},\Omega_{i}|\vec{\omega}_{\Lambda_b})\right|^{2}   \\& \quad +\big(2s_{W}\sum W_{i} \big) \ln ( \sum_{i=1}^{N^\mathrm{MC}_{\Lambda_b}} w_j^\mathrm{MC} \left|\mathcal{M}(m_{p\pi\ i},\Omega_{i}|\vec{\omega}_{\Lambda_b})\right|^{2} )
+\end{aligned}
+$$
 
 
 ## 反粒子耦合系数和正粒子耦合系数怎么对应?

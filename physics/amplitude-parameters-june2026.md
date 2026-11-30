@@ -706,7 +706,7 @@ RCModel_cpuni fit --Pc4312 1,-1 --Pc4440 1,-1 --Pc4457 3,-1 --Pc4500 3,1 \
 
 程序运行时有一些参数. 请参阅 `src/common/parser.cpp` (`include/common/parser.h`) 来了解这些参数的用法, 其中包括 `fit`/`nll`/`weights`/`amp2`/`fit_fractions` 几个模式, 以及 `--devices`、`--nthreads`、`--seed`、`--hesse`、`--minos`、`--spline` 等选项.
 
-输出文件在 `fitresults`、`history`、`log`、`err` 文件夹. 前者是最终拟合结果, `history` 是拟合分步的中间结果.
+输出文件在 `fitresults`、`history`、`log`、`err` 文件夹. 前者是最终拟合结果, `history` 是拟合分步的中间结果. `-r` 写出的结果文件里除了 `RooFitResult` (对象名 `fitresults`) 还有 `hessian`、`covariance` 等二阶导对象, 其格式与语义见 `docs/tools/fit_output.md`.
 
 在拟合结束后可以执行:
 

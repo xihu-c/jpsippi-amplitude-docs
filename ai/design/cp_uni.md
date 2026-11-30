@@ -1,6 +1,6 @@
 # cp_uni：每共振态一个公共复因子的 CP 破坏实现
 
-> 状态：Lz 与 Pc 链已实现并验证；Tcc 待接入。
+> 状态：Lz / Pc / Tcc 三条链均已实现并验证。
 > 对应可执行文件：`bin/RCModel_cpuni`
 
 ## 1. 物理定义
@@ -44,6 +44,9 @@ $$
 | **cp_uni** | `RooDalitzAmplitude` 新分支 | $U_r \times$ (Lb 耦合) | 每共振态 **+2** |
 
 三者都建立在 $\mathcal H_{\lambda} = \overline{\mathcal H}_{-\lambda}$ 这一 CP 对称假定的基础上，只让两侧偏移一个小量。
+
+各实现把 $\delta$ 注入到哪一层、bk 列表的槽位契约、以及审查一套 CP 实现的最小清单，
+见 `docs/ai/design/cp_parameterizations.md`。
 
 ## 3. 代码结构
 
@@ -267,13 +270,44 @@ $$
 
 **结论：Pc 不需要 roofit 新分支**。overall 乘在强顶点上，但因强顶点段无固定项，它等价于乘在整个共振子的全部螺旋度耦合上。
 
-实现：组件层新建 `create_Pc_component_cpuni`，共享 Lb 的**原始** `Bp`、`L0-L2`（不是 shifted），配自己的 overall，重新生成 shifted 放进 bk 列表。于是
+实现：组件层新建 `create_Pc_component_cpuni`，**从 Lb 列表里取已经 shifted 的 `L0-L2`**（即已含 `overall_Lb`），再乘自己的 `uni_overall`，放进 bk 列表。于是
 
 $$
-\frac{\text{bk 系数}}{\text{Lb 系数}} = \frac{\text{overall}_{\text{bk}}}{\text{overall}_{\text{Lb}}} = U_r
+\text{bk 系数} = \texttt{uni\_overall}\times(\text{Lb 有效系数}),\qquad U_r \equiv \texttt{uni\_overall}
 $$
+
+即 $U_r$ 直接乘在 Λb 有效耦合上，与 Lz 链（`RooDalitzAmplitude.cpp:1351`）和 Tcc 链（`:1880`）的 `U × Λb 系数` 完全是同一条规则。由此 `overall_Lb = 0` 时 Λb 与 b̄ 两侧同时归零——这才符合"$U_r$ 乘在 Λb 振幅上"的定义。
 
 **不能直接复用 `create_Pc_component_bk`**（`component.cpp:702-767`）：它的 `Bp`、`L0-L2` 是独立新建的（`:711-720`），那是 cp_extend 的语义。
+
+#### `Bp` 为什么必须共享——以及放开它意味着什么
+
+`PartWaveCoffZ` 的弱顶点段 `Lb_to_PcK` 是两项之和（`L` 从 `J2-1` 到 `J2+1`，步长 2）：
+
+$$
+\text{Lb\_to\_PcK} = c_1 + B_p\,c_3
+$$
+
+`c_1`、`c_3` 都是实常数（CG 系数乘 $\sqrt{(L+1)/2}$，`c_3` 在 `Pc_hel2 < 0` 时变号）。
+低波项（`L = J2-1`）的耦合固定为 1，只带常数因子；高波项（`L > J2`）乘槽位 0/1 的 `Bp`，
+且当 $|B_p|^2 < 10^{-10}$ 时整项被跳过。$c_1 \ne 0$。
+
+这个固定的 1 决定了两件事：
+
+1. **公共因子不能乘在弱顶点上。** 若把 $U$ 乘到 $B_p$ 上，得 $c_1 + U B_p c_3$，
+   而 $U(c_1 + B_p c_3) = Uc_1 + UB_pc_3$，两者相差 $(U-1)c_1$——除非 $U = 1$，否则不等。
+2. **公共因子可以乘在强顶点上。** `Pc_to_Jpsip` 是对 `L0-L2` 的纯求和、没有固定归一化项，
+   所以 `decay = U × decay_裸` 成立。
+
+因此把 $U_r$ 放在 `L0-L2`、`Bp` 两侧共享，是"两侧振幅相差一个公共复因子"的**唯一实现**，
+不是额外假设：$A_{bk} = U_r A_{\Lambda_b}$ 成立时，$B_p$ 自然不含独立的 $U_r$。
+
+反过来，给 bk 侧建独立的 `Bp`（`create_Pc_component_bk` 的语义）意味着**弱顶点的两个分波各自带独立的 CP 因子**——
+那不再是"每共振态一个公共复因子"，而是放弃 $U_r$。
+
+物理上的分界：单一弱相位 $\varphi_r$ 让弱顶点的两个分波同时乘 $e^{-2i\varphi_r}$，此时 $B_p$ 共享；
+只有当两个分波由不同弱相位图主导时，才需要对 $B_p$ 独立。哪一种成立是数据问题，
+cp 已经把后者的参数空间建好，两者可直接用似然比比较。
 
 ### 6.2 Tcc：roofit 层，bk 列表占位 + 槽 10/11 存 U
 
@@ -352,5 +386,12 @@ const bool cp_uni = (uni_list != nullptr);   // 仅作模式标志
 
 ## 7. 未决
 
-- Pc 不需要额外的相位参考：Pc 的 overall 是 per-resonance 比值 `overall_uni / overall_Lb`，整体相位已由 Lz 链的 $U^{\rm im}_{1535}=0$ 锚定
+- Pc 不需要额外的相位参考：`uni_overall` 就是该共振子的 $U_r$，它乘在 Λb 有效耦合上；整体相位已由 Lz 链的 $U^{\rm im}_{1535}=0$ 锚定
 - `docs/TODO.md` 记录的「CP 耦合膨胀」问题：cp_uni 是否真正缓解，需要实际拟合收敛性来回答
+- **$|U_r| = 1$ 的变体未实现**：入选择一弱相位的推导给出 $|U_r| = 1$，当前实现让模自由，超出推导。
+  零检验中 21 个分量的模全部与 1 相容（最大偏离 1.99σ），支持把 $|U_r|=1$ 作为主结果、自由模作对照
+- **$B_p$ 是否应独立的靶向检验尚未做**：cp_uni 已能为 Pc/PcScat 建独立的 `bk_Bp`
+  （`create_Pc_component_cpuni` 新建设为常数、默认取 Lb 侧 $B_p$ 的值，固定或放开由 func 的 `C` 决定）。
+  零检验上把两侧 24 个参数全部放开得 `2ΔNLL = 22.28`（`χ²₂₄ = 24 ± 6.93`），未发现问题；
+  但这些分量沿 $B_p$ 方向近乎平坦，尚无排除力。只放开 `bk_Bp`、固定 Lb 侧（Δp = 12）是下一步。
+  数据见 `docs/ai/design/cp_null_test.md` 5.1
